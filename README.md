@@ -6,7 +6,7 @@ SimAPI is a local-first backend simulator that lets developers build against rea
 
 ---
 
-## 🚫 The problem
+## The problem
 
 Frontend development often depends on a backend that doesn’t exist yet.
 
@@ -25,7 +25,7 @@ All of them break down when you need:
 
 ---
 
-## ✅ The approach
+## The approach
 
 SimAPI gives you a **real HTTP server** that behaves like a backend — without building one.
 
@@ -62,7 +62,7 @@ export const getPosts = {
 
 ---
 
-## 🧠 Why SimAPI
+## Why SimAPI
 
 Because **hardcoded JSON lies to your frontend**.
 
@@ -75,7 +75,7 @@ SimAPI lets you:
 
 ---
 
-## 🧩 What it is (and isn’t)
+## What it is (and isn’t)
 
 **SimAPI is:**
 
@@ -91,7 +91,7 @@ SimAPI lets you:
 
 ---
 
-## 🚀 Getting started
+## Getting started
 
 ```bash
 npx simapi init my-server
@@ -108,14 +108,14 @@ http://localhost:3000
 
 ---
 
-## 📦 Packages
+## Packages
 
 * `simapi` — core engine + CLI
 * `@simapi/console` — optional debugging UI
 
 ---
 
-## 🛠 Philosophy
+## Philosophy
 
 * **Local-first** — no accounts, no cloud dependency
 * **Code-first** — real logic, not static config
@@ -124,7 +124,7 @@ http://localhost:3000
 
 ---
 
-## 📍 Status
+## Status
 
 Early stage. Actively being built and refined.
 
@@ -132,7 +132,7 @@ Expect rapid iteration and breaking changes.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions, feedback, and ideas are welcome.
 
