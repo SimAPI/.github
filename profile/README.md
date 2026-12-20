@@ -1,145 +1,23 @@
-# SimAPI
+# SimAPI is retired: use mockpit
 
-**Build frontend against reality, not assumptions.**
+SimAPI is no longer maintained, and its code is no longer public.
 
-SimAPI is a local-first backend simulator that lets developers build against real API behaviour — routing, auth, validation, latency, and failure — before the backend exists.
+It set out to give frontend and mobile developers a backend that behaves like the real one (routing, auth, validation, latency and failures) before the real one exists. It grew too complex for that job: a TypeScript project to scaffold, a Node runtime, and handlers to write for every endpoint.
 
----
+**[mockpit](https://github.com/MayR-Labs/mockpit-go)** does the same job more simply, and replaces it.
 
-## The problem
-
-Frontend development often depends on a backend that doesn’t exist yet.
-
-Common workarounds:
-
-* Hardcoded JSON responses → fast, but unrealistic
-* Postman mock servers → tedious and disconnected
-* Framework-specific mocks → not reusable across stacks
-
-All of them break down when you need:
-
-* real auth flows
-* validation errors
-* loading states
-* failure scenarios
-
----
-
-## The approach
-
-SimAPI gives you a **real HTTP server** that behaves like a backend — without building one.
-
-* Define endpoints in **TypeScript**
-* Simulate **auth, validation, and errors**
-* Add **latency and flaky responses**
-* Run locally or deploy anywhere Node runs
-* Point any frontend (web, mobile, backend) to it
-
----
-
-## ⚡ Quick example
-
-```ts
-import { AppResponse } from "simapi";
-
-export const getPosts = {
-  path: "/api/posts",
-  method: "GET",
-  type: "open",
-  handler: () => {
-    AppResponse.delay(800);
-    AppResponse.fail(0.2);
-
-    return AppResponse.success({
-      data: AppResponse.fake.array(10, {
-        id: AppResponse.fake.number(),
-        title: AppResponse.fake.string(),
-      }),
-    });
-  },
-};
-```
-
----
-
-## Why SimAPI
-
-Because **hardcoded JSON lies to your frontend**.
-
-SimAPI lets you:
-
-* Build real loading states
-* Handle real error flows
-* Test retries and edge cases
-* Develop independently of backend progress
-
----
-
-## What it is (and isn’t)
-
-**SimAPI is:**
-
-* a local-first API simulator
-* framework-agnostic
-* code-first and version-controlled
-
-**SimAPI is not:**
-
-* a GUI mock builder
-* tied to any frontend framework
-* a production backend framework
-
----
-
-## Getting started
+- **One file.** Routes, responses, fake data, auth, validation, errors and seeded CRUD collections live in `mockpit.yaml` or `mockpit.json`, committed with your app, so the whole team runs the same mock API.
+- **One binary.** No Node, no `npm install`: download it and run `mockpit run`.
+- **A console in the browser** edits the file for you and shows every request that came in.
+- Latency, flaky responses, rate limits and chaos, templates with fake data, request recording, and OpenAPI import.
 
 ```bash
-npx simapi init my-server
-cd my-server
-npm install
-npm run serve
+mockpit init   # write a starter mockpit.yaml
+mockpit run    # mock API at localhost:4010, console at /__console
 ```
 
-Your mock backend is now running at:
-
-```
-http://localhost:3000
-```
+Install it and read the docs at **[github.com/MayR-Labs/mockpit-go](https://github.com/MayR-Labs/mockpit-go)**.
 
 ---
 
-## Packages
-
-* `simapi` — core engine + CLI
-* `@simapi/console` — optional debugging UI
-
----
-
-## Philosophy
-
-* **Local-first** — no accounts, no cloud dependency
-* **Code-first** — real logic, not static config
-* **Real behaviour > fake responses**
-* **Fast iteration over perfect modelling**
-
----
-
-## Status
-
-Early stage. Actively being built and refined.
-
-Expect rapid iteration and breaking changes.
-
----
-
-## Contributing
-
-Contributions, feedback, and ideas are welcome.
-
-Open an issue or start a discussion.
-
----
-
-## 📄 License
-
-MIT
+Made by [MLabs](https://opensource.mlabs.ng).
